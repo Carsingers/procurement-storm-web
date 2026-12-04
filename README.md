@@ -23,6 +23,7 @@ Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci str
 1. Sestavit a zkopírovat `storm.min.js` do tohoto repa.
 2. Commit, `git tag vX.Y.Z`, `git push origin main vX.Y.Z`.
 3. **Počkat**, až `https://data.jsdelivr.com/v1/packages/gh/Carsingers/procurement-storm-web@vX.Y.Z` uvede `storm.min.js`. Na samotný soubor se do té doby neptat: jsDelivr by si vyrobil vlastní minifikaci, uložil ji k tagu napořád a SRI by nesedělo. Takový tag už nepoužívat a vydat další.
+   Když datové API dlouho vrací 503 (stalo se u v1.0.1), stačí, že CDN vydá z tagu `README.md` (`https://cdn.jsdelivr.net/gh/Carsingers/procurement-storm-web@vX.Y.Z/README.md` vrátí 200): balíček je pak načtený a `storm.min.js` v něm je. Otisk v kroku 4 to potvrdí.
 4. Stáhnout soubor z CDN a spočítat otisk, porovnat s místním souborem:
    `curl -s https://cdn.jsdelivr.net/gh/Carsingers/procurement-storm-web@vX.Y.Z/storm.min.js | openssl dgst -sha384 -binary | openssl base64 -A`
 5. Webflow: zaregistrovat hostovaný skript s novou verzí a `integrityHash` (`sha384-…`), pak nastavit skripty webu (celý seznam, umístění `footer`).
@@ -31,3 +32,4 @@ Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci str
 | Verze | Otisk SRI | Poznámka |
 |---|---|---|
 | v1.0.0 | `sha384-1X0/FHgJSdPjuy4IGxEdA+hmnRXKb6XLGQwu8NY/bRukKQBL3gmaXJSXC8LsXA15` | první vydání (2026-12-04) |
+| v1.0.1 | `sha384-4wvFWQI1bAfMGPTYklGqqg2TE30A5GEtMx90IjEs7NcCjYOhnj2AiLcfVvpj1sXy` | panel objednávky vybere vstupenku ve formuláři SimpleShopu (2026-12-04) |
