@@ -30,4 +30,4 @@ Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci str
 
 | Verze | Otisk SRI | Poznámka |
 |---|---|---|
-| v1.0.0 | sha384-… | |
+| v1.0.0 | `sha384-1X0/FHgJSdPjuy4IGxEdA+hmnRXKb6XLGQwu8NY/bRukKQBL3gmaXJSXC8LsXA15` | první vydání (2026-12-04) |
