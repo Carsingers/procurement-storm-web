@@ -1,0 +1,33 @@
+# STORM 2027 · skripty webu
+
+Skripty webu konference STORM 2027 (Webflow). Jeden soubor pro všechny stránky: každá část se spustí, jen když je její prvek na stránce, a respektuje `prefers-reduced-motion`. Vlastní kód bez knihoven.
+
+| Soubor | Co to je |
+|---|---|
+| `storm.min.js` | blesky v úvodu a v závěru, světlo za kurzorem nad fotkou Gongu (WebGL), přepínač dnů programu, vodorovný posun tří částí, řečníci (náhled a vizitka), panel objednávky, úrovně partnerů, odpočet, vypínač pohybu |
+
+Soubory vznikají sestavením z projektové složky (spojení skriptů, nahrazení cest, zmenšení přes `esbuild@0.24.0 --minify --target=es2018`) a ručně se neupravují.
+
+## Načítání ve Webflow
+
+Registrovaný hostovaný skript v patičce (`footer`), pevná verze a SRI:
+
+```
+https://cdn.jsdelivr.net/gh/Carsingers/procurement-storm-web@vX.Y.Z/storm.min.js
+```
+
+Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci stránky, takže to nevadí. Nová verze = nový tag, starý tag se nikdy nemění.
+
+## Vydání verze
+
+1. Sestavit a zkopírovat `storm.min.js` do tohoto repa.
+2. Commit, `git tag vX.Y.Z`, `git push origin main vX.Y.Z`.
+3. **Počkat**, až `https://data.jsdelivr.com/v1/packages/gh/Carsingers/procurement-storm-web@vX.Y.Z` uvede `storm.min.js`. Na samotný soubor se do té doby neptat: jsDelivr by si vyrobil vlastní minifikaci, uložil ji k tagu napořád a SRI by nesedělo. Takový tag už nepoužívat a vydat další.
+4. Stáhnout soubor z CDN a spočítat otisk, porovnat s místním souborem:
+   `curl -s https://cdn.jsdelivr.net/gh/Carsingers/procurement-storm-web@vX.Y.Z/storm.min.js | openssl dgst -sha384 -binary | openssl base64 -A`
+5. Webflow: zaregistrovat hostovaný skript s novou verzí a `integrityHash` (`sha384-…`), pak nastavit skripty webu (celý seznam, umístění `footer`).
+6. Publikovat na testovací doménu a ověřit v prohlížeči (konzole bez chyb, blesky, světlo za kurzorem, program, objednávka).
+
+| Verze | Otisk SRI | Poznámka |
+|---|---|---|
+| v1.0.0 | sha384-… | |
