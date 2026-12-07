@@ -33,3 +33,4 @@ Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci str
 |---|---|---|
 | v1.0.0 | `sha384-1X0/FHgJSdPjuy4IGxEdA+hmnRXKb6XLGQwu8NY/bRukKQBL3gmaXJSXC8LsXA15` | první vydání (2026-12-04) |
 | v1.0.1 | `sha384-4wvFWQI1bAfMGPTYklGqqg2TE30A5GEtMx90IjEs7NcCjYOhnj2AiLcfVvpj1sXy` | panel objednávky vybere vstupenku ve formuláři SimpleShopu (2026-12-04) |
+| v1.0.2 | `sha384-dXFxRqoeY+Dpat6hFkbqjt+GtrUrYyQ9iwri3rHFVF5+4mQsnGX0LV71e72R7WLV` | reliéf v hero bez dlouhých úloh: start při prvním pohybu myši, textura = fotka hero v AVIF, na dotyku a softwarovém vykreslování bez reliéfu (2026-12-07) |
