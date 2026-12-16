@@ -1,9 +1,10 @@
 # STORM 2027 · skripty webu
 
-Skripty webu konference STORM 2027 (Webflow). Jeden soubor pro všechny stránky: každá část se spustí, jen když je její prvek na stránce, a respektuje `prefers-reduced-motion`. Vlastní kód bez knihoven.
+Skripty webu konference STORM 2027 (Webflow). Jeden soubor pro všechny stránky: každá část se spustí, jen když je její prvek na stránce, a respektuje `prefers-reduced-motion`. Vlastní kód bez knihoven; animace při scrollu a plynulý scroll jsou zvlášť v `storm-animace.min.js` s GSAP a Lenis.
 
 | Soubor | Co to je |
 |---|---|
+| `storm-animace.min.js` | animace při scrollu (GSAP 3.15.1 se ScrollTrigger a SplitText, licence GSAP „no charge“) a plynulý scroll kolečkem (Lenis 1.3.30, MIT). Načte ho `storm.min.js` až při první interakci návštěvníka (myš, kolečko, dotyk, klávesa, scroll), s SRI; při omezení pohybu vůbec. Musí ležet ve stejném tagu vedle `storm.min.js`. |
 | `storm.min.js` | blesky v úvodu a v závěru, světlo za kurzorem nad fotkou Gongu (WebGL), přepínač dnů programu, vodorovný posun tří částí, řečníci (náhled a vizitka), panel objednávky, úrovně partnerů, odpočet, vypínač pohybu |
 
 Soubory vznikají sestavením z projektové složky (spojení skriptů, nahrazení cest, zmenšení přes `esbuild@0.24.0 --minify --target=es2018`) a ručně se neupravují.
@@ -20,9 +21,9 @@ Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci str
 
 ## Vydání verze
 
-1. Sestavit a zkopírovat `storm.min.js` do tohoto repa.
+1. Sestavit a zkopírovat `storm.min.js` a `storm-animace.min.js` do tohoto repa (SRI animací je zapečené v `storm.min.js`, soubory patří k sobě).
 2. Commit, `git tag vX.Y.Z`, `git push origin main vX.Y.Z`.
-3. **Počkat**, až `https://data.jsdelivr.com/v1/packages/gh/Carsingers/procurement-storm-web@vX.Y.Z` uvede `storm.min.js`. Na samotný soubor se do té doby neptat: jsDelivr by si vyrobil vlastní minifikaci, uložil ji k tagu napořád a SRI by nesedělo. Takový tag už nepoužívat a vydat další.
+3. **Počkat**, až `https://data.jsdelivr.com/v1/packages/gh/Carsingers/procurement-storm-web@vX.Y.Z` uvede `storm.min.js` (a `storm-animace.min.js`). Na samotný soubor se do té doby neptat: jsDelivr by si vyrobil vlastní minifikaci, uložil ji k tagu napořád a SRI by nesedělo. Takový tag už nepoužívat a vydat další.
    Když datové API dlouho vrací 503 (stalo se u v1.0.1), stačí, že CDN vydá z tagu `README.md` (`https://cdn.jsdelivr.net/gh/Carsingers/procurement-storm-web@vX.Y.Z/README.md` vrátí 200): balíček je pak načtený a `storm.min.js` v něm je. Otisk v kroku 4 to potvrdí.
 4. Stáhnout soubor z CDN a spočítat otisk, porovnat s místním souborem:
    `curl -s https://cdn.jsdelivr.net/gh/Carsingers/procurement-storm-web@vX.Y.Z/storm.min.js | openssl dgst -sha384 -binary | openssl base64 -A`
@@ -35,3 +36,4 @@ Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci str
 | v1.0.1 | `sha384-4wvFWQI1bAfMGPTYklGqqg2TE30A5GEtMx90IjEs7NcCjYOhnj2AiLcfVvpj1sXy` | panel objednávky vybere vstupenku ve formuláři SimpleShopu (2026-12-04) |
 | v1.0.2 | `sha384-dXFxRqoeY+Dpat6hFkbqjt+GtrUrYyQ9iwri3rHFVF5+4mQsnGX0LV71e72R7WLV` | reliéf v hero bez dlouhých úloh: start při prvním pohybu myši, textura = fotka hero v AVIF, na dotyku a softwarovém vykreslování bez reliéfu (2026-12-07) |
 | v1.0.3 | `sha384-RPjUx66M5lzuF2pgbNfZvZ1WitQwtzgbqSQiZlfyBCrzf1hzQJlyECiAxgI6Y7YA` | blesk v hero bez dlouhých úloh: GPU zjištěné ve workeru, bez GPU záře bez `shadowBlur`, start v klidu, rozměr přes ResizeObserver (2026-12-07) |
+| v1.1.0 | `sha384-2YM7pHwNAc/c81fp1Qp9yBrKWZsIpL35OuxLZVFU0JBIS6mBC+HiJTqzAYaEshN+` | animace při scrollu (GSAP, ScrollTrigger, SplitText) a plynulý scroll (Lenis) v `storm-animace.min.js`, načtené po první interakci (2026-12-16) |
