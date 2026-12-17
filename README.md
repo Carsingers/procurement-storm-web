@@ -41,3 +41,4 @@ Webflow u registrovaných skriptů nepovolí `defer`; skript stojí na konci str
 | v1.1.2 | `sha384-/Qbmm4cLisf4wO64r8ueRwZwzXjQcrxnO383bKasZ2EChRgNejOQJPVwKORE8+rk` | animace a Lenis jen na desktopu (myš, od 768 px), fotky řečníků bez zvětšení, řádky seznamů celé (2026-12-16) |
 | v1.1.3 | `sha384-mRQTYt1RG7f0PMYQVpfWF2UiKs4LmPmr/NjfLn4sdd/N+mU5aqf+2wGLtQBpE59e` | kotvy se rozjedou hned a zpomalí do konce (power3.out místo in-out) (2026-12-16) |
 | v1.1.4 | `sha384-4SN/zA0plDo6zvM7AgxSK5RF3g0IZ+PpWVT9240ahwDHl/iIuR9tAR0FMHG4r/sE` | kotvy obsluhuje jen Lenis, webflow.js je nepřebíjí (dřív se přetahovaly a kotva drhla) (2026-12-16) |
+| v1.1.5 | `sha384-tKavfpxqvb6gBgkekuPJGDr2IUissF/iBUlKEYevSJuku9k4PxLU2t0DsH6qY/Ka` | objednávka: záhlaví panelu podle výběru ve formuláři (vyžaduje nový kód v SimpleShopu); vizitky řečníků vedou na konkrétní den a bod programu (2026-12-17) |
