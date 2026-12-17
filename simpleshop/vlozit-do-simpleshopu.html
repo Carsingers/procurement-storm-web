@@ -1,0 +1,282 @@
+<!-- Procurement STORM 2027: vzhled formuláře a stránky po objednání, předvolba vstupenky z webu procuppastorm.com (Old Friend Studio). Úpravy jen v podkladech webu, ne tady. -->
+<style>
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.3.0/500.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.3.0/700.css");
+:root {
+  --st-bg:#121216; --st-card:#16161A; --st-field:#070708; --st-line:#26262C; --st-line-strong:rgba(255,255,255,.26);
+  --st-head:#F3F1EB; --st-text:#BDBBB4; --st-muted:#8F8D86; --st-yellow:#FDD757; --st-yellow-ink:#17150B;
+  --st-head-font:"Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --st-body-font:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --st-r:.375rem; --st-r2:.75rem;
+}
+html, html body, html body #body, html body #content, html body #content > .form, html body .ss-page-form { background:var(--st-bg) !important; color:var(--st-text) !important; }
+html body .ss-page-form .table, html body .ss-page-form .table-wrapper, html body .ss-page-form .tr, html body .ss-page-form .td { background:transparent !important; }
+/* ikony Font Awesome a zaškrtávátka SimpleShopu si nechávají své písmo */
+html body, html body *:not(.fa) { font-family:var(--st-body-font) !important; }
+html body { font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+html body .ss-page-form { margin:0 !important; padding:0 !important; max-width:none !important; }
+html body .ss-page-form .variantPersonItem, html body .ss-page-form .paymentMethods, html body .ss-page-form .variantWrapper.rows { max-width:none !important; }
+/* SimpleShop dává obalům tabulek záporné okraje (−15 px) a seznamu variant odsazení: vše na jednu hranu */
+html body .ss-page-form .table-wrapper { margin:0 !important; width:auto !important; max-width:none !important; }
+html body .ss-page-form .table.decPrice { padding:0 !important; width:auto !important; }
+
+/* záhlaví formuláře a název produktu: panel na webu už říká, co si zákazník vybral */
+html body .header-main, html body .variantWrapper > h2 { display:none !important; }
+
+/* nadpisy sekcí */
+html body .ss-page-form h2 { margin:2.5rem 0 1rem !important; padding:0 !important; text-align:left !important; font-family:var(--st-head-font) !important; font-weight:700 !important; font-size:1.5rem !important; line-height:1.1 !important; letter-spacing:-.03em !important; color:var(--st-head) !important; }
+
+/* účastník = jedna vstupenka */
+html body .ss-page-form { counter-reset:st-ticket; }
+html body .ss-page-form .variantPersonItem .item.custom-onName { counter-increment:st-ticket; margin:0 0 1rem !important; padding:1.5rem !important; border:1px solid var(--st-line) !important; border-radius:var(--st-r2) !important; background:var(--st-card) !important; }
+html body .ss-page-form .variantPersonItem .item.custom-onName::before { content:"Vstupenka " counter(st-ticket); display:block; margin-bottom:1rem; font-family:var(--st-head-font) !important; font-weight:700; font-size:1.25rem; line-height:1.1; letter-spacing:-.03em; color:var(--st-head); }
+html body .ss-page-form .variantPersonItem .item.custom-onName .variantWrapper { padding:0 !important; margin:0 !important; }
+
+/* řádky formuláře: popisek nad polem */
+/* display bez !important: řádky, které SimpleShop skrývá vloženým stylem (IČ DPH jen pro Slovensko), zůstanou skryté */
+html body .ss-page-form .table_form .tr { display:block; margin:0 0 .875rem !important; padding:0 !important; }
+html body .ss-page-form .table_form .tr .td { display:block !important; width:auto !important; max-width:none !important; padding:0 !important; border:0 !important; text-align:left !important; }
+html body .ss-page-form .table_form .tr .td.td_text, html body .ss-page-form .table_form .tr .td.td_text b { font-size:.9375rem !important; font-weight:500 !important; line-height:1.4 !important; color:var(--st-head) !important; }
+html body .ss-page-form .table_form .tr .td.td_text { margin-bottom:.375rem !important; }
+
+/* pole */
+html body .ss-page-form input[type=text], html body .ss-page-form input[type=email], html body .ss-page-form input[type=tel], html body .ss-page-form input[type=number], html body .ss-page-form select, html body .ss-page-form textarea {
+  box-sizing:border-box !important; width:100% !important; min-height:3rem !important; margin:0 !important; padding:.75rem .875rem !important;
+  border:1px solid var(--st-line) !important; border-radius:var(--st-r) !important; background:var(--st-field) !important; box-shadow:none !important;
+  color:var(--st-head) !important; font-size:1rem !important; line-height:1.4 !important; transition:border-color .2s; }
+html body .ss-page-form textarea { min-height:6rem !important; }
+html body .ss-page-form select { appearance:none !important; -webkit-appearance:none !important; padding-right:2.5rem !important; background-image:linear-gradient(45deg, transparent 50%, var(--st-text) 50%), linear-gradient(135deg, var(--st-text) 50%, transparent 50%) !important; background-position:calc(100% - 1.25rem) 50%, calc(100% - .875rem) 50% !important; background-size:.375rem .375rem !important; background-repeat:no-repeat !important; }
+html body .ss-page-form input[type=text]:hover, html body .ss-page-form select:hover, html body .ss-page-form textarea:hover { border-color:var(--st-line-strong) !important; }
+html body .ss-page-form input[type=text]:focus, html body .ss-page-form select:focus, html body .ss-page-form textarea:focus { outline:2px solid var(--st-yellow) !important; outline-offset:1px !important; border-color:var(--st-yellow) !important; }
+html body .ss-page-form .containsErrors input, html body .ss-page-form input.err { border-color:#E5484D !important; }
+
+/* varianty: karty s žlutým rámečkem u vybrané */
+html body .ss-page-form .table.decPrice { display:flex !important; flex-direction:column; gap:.5rem; margin-top:.5rem !important; }
+html body .ss-page-form .table.decPrice .tr { margin:0 !important; }
+html body .ss-page-form .table.decPrice .tr .td .cover { margin:0 !important; border:1px solid var(--st-line) !important; border-radius:var(--st-r) !important; background:transparent !important; transition:border-color .2s, background-color .2s; }
+html body .ss-page-form .table.decPrice .tr .td .cover:hover { border-color:var(--st-line-strong) !important; }
+html body .ss-page-form .table.decPrice .tr.sel .td .cover { border-color:var(--st-yellow) !important; background:rgba(253,215,87,.06) !important; }
+html body .ss-page-form .table.decPrice .cover .line1 .itemLabel { display:block !important; padding:1rem 1rem 1rem 3rem !important; background:transparent !important; cursor:pointer; }
+html body .ss-page-form .table.decPrice .cover .line1 .itemLabel .inputAllow { top:1.125rem !important; left:1rem !important; }
+html body .ss-page-form .table.decPrice .cover .label { padding:0 !important; font-family:var(--st-head-font) !important; font-weight:700 !important; font-size:1.125rem !important; line-height:1.2 !important; letter-spacing:-.02em; color:var(--st-head) !important; }
+html body .ss-page-form .table.decPrice .cover .desc { margin:.25rem 0 0 !important; padding:0 !important; font-size:.875rem !important; line-height:1.45 !important; color:var(--st-muted) !important; }
+html body .ss-page-form .table.decPrice .cover .line1 .right { display:flex !important; align-items:baseline; justify-content:space-between; position:static !important; width:auto !important; padding:0 1rem 1rem 3rem !important; margin:0 !important; }
+html body .ss-page-form .table.decPrice .cover .right .amount, html body .ss-page-form .table.decPrice .cover .right .storeContainer, html body .ss-page-form .table.decPrice .cover .right .price { position:static !important; float:none !important; margin:0 !important; padding:0 !important; }
+html body .ss-page-form .table.decPrice .cover .storeContainer { font-size:.8125rem !important; color:var(--st-muted) !important; }
+html body .ss-page-form .table.decPrice .cover .price, html body .ss-page-form .table.decPrice .cover .price * { font-family:var(--st-head-font) !important; font-weight:700 !important; font-size:1.125rem !important; letter-spacing:-.02em; color:var(--st-head) !important; font-variant-numeric:tabular-nums; }
+
+/* přepínač a zaškrtávátko */
+html body .ss-page-form input[type=radio]::before, html body .ss-page-form input[type=checkbox]::before { background:var(--st-field) !important; border:1px solid var(--st-line-strong) !important; box-shadow:none !important; }
+html body .ss-page-form input[type=radio]:checked::before, html body .ss-page-form input[type=checkbox]:checked::before { background:var(--st-yellow) !important; border-color:var(--st-yellow) !important; }
+html body .ss-page-form input[type=radio]::after { background:transparent !important; }
+html body .ss-page-form input[type=radio]:checked::after { background:var(--st-yellow-ink) !important; top:6px !important; left:6px !important; width:8px !important; height:8px !important; }
+html body .ss-page-form .itemLabel:hover input[type=radio]:not(:checked)::after { background:var(--st-line-strong) !important; }
+html body .ss-page-form input[type=checkbox]::after { color:transparent !important; }
+html body .ss-page-form input[type=checkbox]:checked::after { color:var(--st-yellow-ink) !important; }
+html body .ss-page-form .itemLabel:hover input[type=checkbox]:not(:checked)::after { color:var(--st-line-strong) !important; }
+
+/* sbalené varianty po předvolbě z webu */
+html body .ss-page-form .storm-picked:not(.storm-open) .table.decPrice .tr:not(.sel) { display:none !important; }
+html body .ss-page-form .storm-change { display:none; margin:.75rem 0 0; padding:0; border:0; background:none; color:var(--st-head); font-size:.9375rem; text-decoration:underline; text-decoration-color:var(--st-yellow); text-underline-offset:4px; cursor:pointer; }
+html body .ss-page-form .storm-picked:not(.storm-open) .storm-change { display:inline-block; }
+
+/* tlačítka */
+html body .ss-page-form .btn, html body .ss-page-form .custom-btn { display:inline-flex !important; align-items:center; justify-content:center; min-height:3rem !important; padding:0 1.375rem !important; border:1px solid var(--st-line-strong) !important; border-radius:999px !important; background:transparent !important; color:var(--st-head) !important; font-size:1rem !important; font-weight:500 !important; line-height:1 !important; text-shadow:none !important; box-shadow:none !important; transition:border-color .2s, transform .2s; }
+html body .ss-page-form .btn:hover, html body .ss-page-form .custom-btn:hover { border-color:var(--st-head) !important; transform:translateY(-2px); }
+html body .ss-page-form .addPerson { margin:0 0 .5rem !important; text-align:left !important; }
+html body .ss-page-form .btnBuy { margin:1.5rem 0 0 !important; text-align:left !important; }
+html body .ss-page-form .btnBuy .btn.big { width:100% !important; min-height:3.5rem !important; border-color:var(--st-yellow) !important; background:var(--st-yellow) !important; color:var(--st-yellow-ink) !important; font-size:1.0625rem !important; }
+
+/* kupón, součet, platba */
+html body .ss-page-form .totalPriceWrapper { margin:1.5rem 0 0 !important; padding:1.25rem 0 0 !important; border-top:1px solid var(--st-line) !important; }
+html body .ss-page-form .totalPriceWrapper > .table, html body .ss-page-form .totalPriceWrapper > .table > .tr { display:block !important; width:auto !important; }
+html body .ss-page-form .totalPriceWrapper > .table > .tr > .td { display:block !important; width:auto !important; padding:0 !important; text-align:left !important; }
+html body .ss-page-form .couponBlock .table_form .tr { display:flex !important; flex-wrap:wrap; align-items:flex-end; gap:.5rem; }
+html body .ss-page-form .couponBlock .table_form .tr .td.td_text.td-1 { flex:1 0 100%; margin:0 !important; }
+html body .ss-page-form .couponBlock .table_form .tr .td.td_input { flex:1 1 auto; }
+html body .ss-page-form .couponBlock .table_form .tr .td-3 { flex:0 0 auto; }
+html body .ss-page-form .msg { margin:0 0 .5rem !important; padding:.5rem .75rem !important; border-radius:var(--st-r) !important; font-size:.875rem !important; }
+html body .ss-page-form .priceBlock { width:auto !important; margin-top:1rem !important; }
+html body .ss-page-form .priceBlock .totalPriceBlock { float:none !important; width:auto !important; }
+html body .ss-page-form .priceBlock .decPriceTotal { display:block !important; width:100% !important; }
+html body .ss-page-form .priceBlock .tr { display:flex !important; justify-content:space-between; align-items:baseline; margin:0 0 .25rem !important; }
+html body .ss-page-form .priceBlock .tr .td { width:auto !important; }
+html body .ss-page-form .priceBlock, html body .ss-page-form .priceBlock * { color:var(--st-text) !important; font-size:.9375rem !important; }
+html body .ss-page-form .priceBlock .tr:last-child, html body .ss-page-form .priceBlock .tr:last-child * { font-family:var(--st-head-font) !important; font-weight:700 !important; font-size:1.375rem !important; letter-spacing:-.02em; color:var(--st-head) !important; }
+html body .ss-page-form .paymentMethods .tr .td { padding:.875rem 1rem !important; border:1px solid var(--st-line) !important; border-radius:var(--st-r) !important; color:var(--st-head) !important; }
+html body .ss-page-form .paymentMethods .fa-check { color:var(--st-yellow) !important; margin-right:.5rem; }
+
+/* souhlasy a právní text */
+html body .ss-page-form .submitWrapper { margin-top:2rem !important; padding-top:1.5rem !important; border-top:1px solid var(--st-line) !important; }
+html body .ss-page-form .submitWrapper p, html body .ss-page-form .submitWrapper .itemLabel { font-size:.875rem !important; line-height:1.55 !important; color:var(--st-text) !important; text-align:left !important; }
+html body .ss-page-form .submitWrapper p { margin:0 0 1rem !important; }
+html body .ss-page-form .submitWrapper .item { margin:0 0 1rem !important; padding:0 !important; }
+html body .ss-page-form .submitWrapper .itemLabel { display:block !important; position:relative; padding-left:2rem !important; }
+html body .ss-page-form .submitWrapper .itemLabel input[type=checkbox] { position:absolute !important; left:0; top:.125rem; }
+html body .ss-page-form a { color:var(--st-head) !important; text-decoration:underline !important; text-decoration-color:var(--st-yellow) !important; text-underline-offset:3px; }
+html body .ss-page-form b, html body .ss-page-form strong { color:var(--st-head) !important; }
+html body .simpleShopMark { padding:1.5rem 0 .5rem !important; background:var(--st-bg) !important; }
+html body .simpleShopMark, html body .simpleShopMark * { font-size:.75rem !important; color:var(--st-muted) !important; text-align:left !important; }
+html body .simpleShopMark a { color:var(--st-muted) !important; }
+
+/* ===== Stránka po objednání (hned po odeslání, s QR platbou) a po uhrazení (/order/…) =====
+   Formulář má .paymentDISABLE, tyhle stránky .payment a .logo: styly níž se formuláře netýkají. */
+html body #body #content .form:has(> .payment) { margin:0 auto !important; padding:2rem 0 1.5rem !important; border-radius:0 !important; }
+html.noIframe body #body #content .form:has(> .payment) { padding:3rem 1.25rem 4rem !important; }
+html body #body #content .form .payment { max-width:36rem !important; margin:0 auto !important; }
+
+/* logo identity je tmavé (jde i na faktury a do e-mailů na bílém), tady ho nahradí světlá verze */
+html body #body #content .form > .logo { margin:0 0 2.5rem !important; text-align:center !important; font-size:0 !important; line-height:0 !important; }
+html body #body #content .form > .logo img, html body #body #content .form > .logo br { display:none !important; }
+html body #body #content .form > .logo::before { content:""; display:block; width:8.5rem; aspect-ratio:148.163 / 28.4534; margin:0 auto; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148.163 28.4534'%3E%3Cg%3E%3Cg%3E%3Cpath d='M11.569,11.2632c-.6381.0075-1.0349.6975-.7216,1.2547l7.802,13.8774c.2352.4185-.0665.9357-.5458.9357h-8.9926c-.226,0-.4346-.1223-.5457-.3194L.0815,11.9215c-.2352-.4185.0665-.9357.5457-.9357h8.2121c1.1317-.0133,2.1706-.6299,2.7263-1.6178L16.6304.3604c.1251-.2227.3607-.3604.6156-.3604h8.8079c.5406,0,.8812.5838.6156,1.0559l-5.5366,9.8459c-.1251.2227-.3606.3604-.6156.3604h-8.948v.001h-.0003Z' fill='%23fdd757'/%3E%3Cpath d='M34.1531,24.0212V5.1582h8.2839c2.1897,0,3.8253.6332,4.9334,1.7676,1.0552,1.0817,1.6884,2.559,1.6884,4.3003,0,3.5615-2.348,5.9622-6.3052,5.9622h-4.6432v6.8329h-3.9573ZM38.1104,8.4824v5.5929h3.9572c2.005,0,3.0603-1.108,3.0603-2.8229,0-1.7675-1.108-2.7701-3.0075-2.7701h-4.01ZM53.5891,10.4874v2.1633h.0791c.8178-1.5302,1.7412-2.3216,3.3241-2.3216.3957,0,.6332.0264.8442.1055v3.1394h-.0791c-2.348-.2374-4.0364,1.0025-4.0364,3.8518v6.5954h-3.588v-13.5338h3.4561ZM64.8788,24.417c-4.1947,0-7.0703-3.1131-7.0703-7.1495s2.8756-7.1495,7.0703-7.1495,7.0704,3.1131,7.0704,7.1495-2.8757,7.1495-7.0704,7.1495ZM64.8788,21.6733c2.1897,0,3.4297-1.7676,3.4297-4.4058s-1.24-4.4322-3.4297-4.4322c-2.216,0-3.4296,1.794-3.4296,4.4322s1.2136,4.4058,3.4296,4.4058ZM79.3682,24.417c-4.2738,0-6.9384-3.1131-6.9384-7.1495s2.6382-7.1495,6.7538-7.1495c3.5087,0,5.672,2.0314,6.1469,4.9598h-3.5088c-.2374-1.1872-1.1608-2.0842-2.4799-2.0842-2.1633,0-3.2713,1.6621-3.2713,4.2739,0,2.559,1.0289,4.2738,3.2186,4.2738,1.451,0,2.4799-.765,2.7173-2.2952h3.456c-.2374,2.8756-2.4799,5.1709-6.0942,5.1709ZM98.5035,24.0212h-3.456v-1.5829h-.0792c-.9233,1.24-1.9786,1.9523-3.8781,1.9523-3.0075,0-4.696-1.9259-4.696-4.8807v-9.0225h3.5616v8.4158c0,1.5829.7123,2.4535,2.2424,2.4535,1.6885,0,2.7174-1.2664,2.7174-3.0603v-7.809h3.5879v13.5338ZM100.297,28.4534V10.4874h3.456v1.6884h.079c.87-1.1872,2.137-2.0578,3.983-2.0578,3.588,0,5.884,2.9284,5.884,7.1495,0,4.3794-2.375,7.1495-5.857,7.1495-1.9,0-3.14-.7651-3.905-1.9259h-.052v5.9623h-3.588ZM107.077,21.4358c1.82,0,2.981-1.5037,2.981-4.0628s-.897-4.353-3.113-4.353c-2.243,0-3.14,1.9259-3.14,4.353,0,2.4535,1.135,4.0628,3.272,4.0628ZM114.841,28.4534V10.4874h3.456v1.6884h.079c.87-1.1872,2.137-2.0578,3.983-2.0578,3.588,0,5.884,2.9284,5.884,7.1495,0,4.3794-2.375,7.1495-5.857,7.1495-1.9,0-3.14-.7651-3.905-1.9259h-.052v5.9623h-3.588ZM121.621,21.4358c1.82,0,2.981-1.5037,2.981-4.0628s-.897-4.353-3.113-4.353c-2.243,0-3.14,1.9259-3.14,4.353,0,2.4535,1.135,4.0628,3.272,4.0628ZM137.906,24.0212c-.211-.2638-.343-.8969-.422-1.5037h-.053c-.686,1.0289-1.662,1.8203-3.984,1.8203-2.77,0-4.722-1.451-4.722-4.1419,0-2.9812,2.427-3.9309,5.435-4.353,2.242-.3166,3.271-.5013,3.271-1.5302,0-.9761-.765-1.6093-2.269-1.6093-1.688,0-2.506.6068-2.612,1.8995h-3.192c.106-2.3743,1.873-4.4585,5.831-4.4585,4.062,0,5.698,1.8203,5.698,4.9862v6.8856c0,1.0289.158,1.6357.475,1.8731v.1319h-3.456ZM134.318,21.8315c2.058,0,3.192-1.2663,3.192-2.5854v-2.0314c-.633.3694-1.609.5804-2.506.7915-1.873.4221-2.796.8442-2.796,2.1105s.844,1.7148,2.11,1.7148Z' fill='%23fff'/%3E%3Cpath d='M145.163,13.1927c-1.651,0-3-1.3066-3-3.1,0-1.7806,1.349-3.1,3-3.1,1.652,0,3,1.3194,3,3.1,0,1.7934-1.348,3.1-3,3.1ZM145.163,12.7443c1.437,0,2.484-1.1144,2.484-2.6516,0-1.5244-1.047-2.6517-2.484-2.6517s-2.483,1.1273-2.483,2.6517c0,1.5372,1.046,2.6516,2.483,2.6516ZM143.991,11.6939v-3.2793h1.487c.593,0,1.021.3843,1.021.9223,0,.3715-.189.6789-.605.7814v.0128c.316.0897.467.269.505.6661.05.4612.025.807.138.8583v.0384h-.617c-.089-.0384-.126-.4099-.139-.7558-.013-.3458-.214-.5636-.618-.5636h-.529v1.3194h-.643ZM144.634,8.9526v.9223h.706c.353,0,.529-.1922.529-.4612s-.176-.4612-.529-.4612h-.706Z' fill='%23fff'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+html body #body #content .form > .logo .companyName { display:block !important; margin:.875rem 0 0 !important; font-family:var(--st-head-font) !important; font-weight:500 !important; font-size:.8125rem !important; line-height:1.2 !important; letter-spacing:.06em !important; text-transform:uppercase; color:var(--st-muted) !important; }
+
+/* nadpisy */
+html body #body #content .form .payment h1, html body #body #content .form .payment h2 { font-family:var(--st-head-font) !important; font-weight:700 !important; color:var(--st-head) !important; text-wrap:balance; }
+html body #body #content .form .payment > h1 { margin:0 0 1.75rem !important; text-align:center !important; font-size:1.75rem !important; line-height:1.1 !important; letter-spacing:-.03em !important; }
+html body #body #content .form .payment h2 { margin:0 0 1rem !important; padding:0 !important; text-align:left !important; font-size:1.25rem !important; line-height:1.2 !important; letter-spacing:-.02em !important; }
+html body #body #content .form .payment .paymentInformation h2 { text-align:center !important; }
+
+/* úspěch: žlutý kruh a fajfka (skript je kreslí, bez skriptu zůstane ikona SimpleShopu v barvách webu) */
+html body #body #content .form .payment.orderAccept .check { margin:0 0 2.5rem !important; text-align:center !important; color:var(--st-head) !important; }
+html body #body #content .form .payment.orderAccept .check .icon { position:relative; box-sizing:border-box !important; display:grid !important; place-items:center; width:4.5rem !important; height:4.5rem !important; margin:0 auto 1.25rem !important; border:0 !important; border-radius:50% !important; background:var(--st-yellow) !important; }
+html body #body #content .form .payment.orderAccept .check .icon .fa { font-size:2rem !important; line-height:1 !important; color:var(--st-yellow-ink) !important; }
+html body #body #content .form .payment.orderAccept .check .icon.storm-anim { background:none !important; }
+html body #body #content .form .payment.orderAccept .check .icon.storm-anim .fa { display:none !important; }
+html body #body #content .form .payment.orderAccept .check > :not(.icon) { margin:0 !important; font-family:var(--st-head-font) !important; font-weight:700 !important; font-size:1.75rem !important; line-height:1.1 !important; letter-spacing:-.03em !important; color:var(--st-head) !important; text-wrap:balance; }
+.storm-done { display:block; width:100%; height:100%; overflow:visible; }
+.storm-done circle { transform-box:fill-box; transform-origin:center; }
+.storm-done-ring { fill:none; stroke:var(--st-yellow); stroke-width:2; stroke-dasharray:151; transform:rotate(-90deg); animation:storm-ring .55s cubic-bezier(.65,0,.35,1) .1s both; }
+.storm-done-fill { fill:var(--st-yellow); animation:storm-fill .32s cubic-bezier(.34,1.56,.64,1) .6s both; }
+.storm-done-tick { fill:none; stroke:var(--st-yellow-ink); stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:34; animation:storm-tick .35s cubic-bezier(.65,0,.35,1) .8s both; }
+html body #body #content .form .payment.orderAccept .check .icon.storm-anim::after { content:""; position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 2px var(--st-yellow); opacity:0; animation:storm-pulse .9s ease-out .75s forwards; pointer-events:none; }
+html body #body #content .form .payment.orderAccept .check .icon.storm-anim ~ * { animation:storm-rise .5s cubic-bezier(.22,1,.36,1) .95s both; }
+/* pohyb čeká, až je fajfka vidět (panel posunutý dolů po odeslání, karta prohlížeče na pozadí); skript pak přidá .storm-go */
+html body #body #content .form .payment.orderAccept .check .icon.storm-anim:not(.storm-go) .storm-done *, html body #body #content .form .payment.orderAccept .check .icon.storm-anim:not(.storm-go)::after, html body #body #content .form .payment.orderAccept .check .icon.storm-anim:not(.storm-go) ~ * { animation-play-state:paused; }
+@keyframes storm-ring { from { stroke-dashoffset:151; } to { stroke-dashoffset:0; } }
+@keyframes storm-fill { from { transform:scale(0); } to { transform:scale(1); } }
+@keyframes storm-tick { from { stroke-dashoffset:34; } to { stroke-dashoffset:0; } }
+@keyframes storm-pulse { from { opacity:.6; transform:scale(1); } to { opacity:0; transform:scale(1.7); } }
+@keyframes storm-rise { from { opacity:0; transform:translateY(.5rem); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) {
+  .storm-done-ring, .storm-done-fill, .storm-done-tick, html body #body #content .form .payment.orderAccept .check .icon.storm-anim::after, html body #body #content .form .payment.orderAccept .check .icon.storm-anim ~ * { animation:none !important; }
+}
+
+/* platební údaje: karta jako vstupenka ve formuláři, popisek nad hodnotou, QR tmavý na bílé */
+html body #body #content .paymentInformation { margin:0 0 1rem !important; padding:0 !important; }
+html body #body #content .paymentInformation .or { color:var(--st-muted) !important; }
+html body #body #content .paymentInformation .bankPayment .tableInfo { box-sizing:border-box; display:flex !important; flex-wrap:wrap !important; align-items:center !important; justify-content:space-between !important; gap:1.5rem !important; margin:0 !important; padding:1.5rem !important; border:1px solid var(--st-line) !important; border-radius:var(--st-r2) !important; background:var(--st-card) !important; }
+html body #body #content .paymentInformation .tableInfo table { flex:1 1 13rem; width:auto !important; margin:0 !important; border-collapse:collapse !important; }
+html body #body #content .paymentInformation .tableInfo table, html body #body #content .paymentInformation .tableInfo tbody, html body #body #content .paymentInformation .tableInfo tr, html body #body #content .paymentInformation .tableInfo td, html body #body #content .paymentInformation .tableInfo th { display:block !important; }
+html body #body #content .paymentInformation .tableInfo tr { margin:0 0 .875rem !important; }
+html body #body #content .paymentInformation .tableInfo tr:last-child { margin:0 !important; }
+html body #body #content .paymentInformation .tableInfo td, html body #body #content .paymentInformation .tableInfo th { width:auto !important; padding:0 !important; border:0 !important; background:none !important; text-align:left !important; font-size:1rem !important; font-weight:400 !important; line-height:1.35 !important; color:var(--st-head) !important; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+html body #body #content .paymentInformation .tableInfo td:first-child, html body #body #content .paymentInformation .tableInfo th { margin:0 0 .125rem !important; font-size:.8125rem !important; color:var(--st-muted) !important; }
+html body #body #content .paymentInformation .tableInfo tr:last-child td:last-child { font-family:var(--st-head-font) !important; font-weight:700 !important; font-size:1.375rem !important; letter-spacing:-.02em !important; }
+html body #body #content .paymentInformation .tableInfo > :not(table) { flex:0 0 auto; margin:0 auto !important; padding:0 !important; border:0 !important; background:none !important; }
+html body #body #content .paymentInformation .tableInfo img { display:block !important; box-sizing:content-box !important; width:9.5rem !important; height:9.5rem !important; max-width:none !important; margin:0 auto !important; padding:.625rem !important; border:0 !important; border-radius:var(--st-r) !important; background:#fff !important; image-rendering:pixelated; }
+
+/* shrnutí objednávky: řádky jako účtenka */
+html body #body #content .summaryAcceptTable { margin:0 0 2rem !important; padding:.25rem 1.5rem !important; border:1px solid var(--st-line) !important; border-radius:var(--st-r2) !important; background:transparent !important; font-size:.9375rem !important; }
+html body #body #content .summaryAcceptTable table { width:100% !important; margin:0 !important; border-collapse:collapse !important; }
+html body #body #content .summaryAcceptTable td { padding:.75rem 0 !important; border:0 !important; border-bottom:1px solid var(--st-line) !important; text-align:right !important; line-height:1.4 !important; color:var(--st-head) !important; font-variant-numeric:tabular-nums; }
+html body #body #content .summaryAcceptTable td:first-child { padding-right:1rem !important; text-align:left !important; color:var(--st-muted) !important; font-weight:400 !important; }
+html body #body #content .summaryAcceptTable tr:last-child td { border-bottom:0 !important; }
+
+/* text Procuppy */
+html body #body #content .form .payment .description, html body #body #content .form .payment .description p { max-width:none !important; }
+html body #body #content .form .payment .description p { margin:0 0 1rem !important; font-size:.9375rem !important; line-height:1.6 !important; color:var(--st-text) !important; text-align:left !important; }
+html body #body #content .form .payment a, html body #body #content .summaryAcceptTable a { color:var(--st-head) !important; text-decoration:underline !important; text-decoration-color:var(--st-yellow) !important; text-underline-offset:3px; overflow-wrap:anywhere; }
+html body #body #content .form .payment .withdrawalLink a { color:var(--st-text) !important; }
+
+/* po uhrazení: vstupenky a doklady ke stažení */
+html body #body #content .form .payment .downloadItems { margin:2rem 0 0 !important; text-align:left !important; }
+html body #body #content .form .payment .downloadItems .item { box-sizing:border-box; display:flex !important; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; margin:0 0 .5rem !important; padding:1rem !important; border:1px solid var(--st-line) !important; border-radius:var(--st-r2) !important; background:var(--st-card) !important; }
+html body #body #content .form .payment .downloadItems .item::before, html body #body #content .form .payment .downloadItems .item::after { display:none !important; }
+html body #body #content .form .payment .downloadItems .item .img { float:none !important; flex:0 0 3rem; width:3rem !important; height:3rem !important; margin:0 !important; border-radius:var(--st-r); overflow:hidden; }
+html body #body #content .form .payment .downloadItems .item .img img { display:block; width:100%; height:100%; object-fit:cover; }
+html body #body #content .form .payment .downloadItems .texts { float:none !important; flex:1 1 10rem; min-width:0; max-width:none !important; }
+html body #body #content .form .payment .downloadItems .texts .textMain { padding:0 0 .125rem !important; font-size:1rem !important; line-height:1.35 !important; font-weight:500 !important; color:var(--st-head) !important; }
+html body #body #content .form .payment .downloadItems .texts .textSecond { font-size:.8125rem !important; line-height:1.45 !important; color:var(--st-muted) !important; overflow-wrap:anywhere; }
+html body #body #content .form .payment .downloadItems .buttons { float:none !important; display:flex !important; gap:.5rem; width:auto !important; margin:0 0 0 auto !important; padding:0 !important; }
+html body #body #content .form .payment .downloadItems .buttons .btn { box-sizing:border-box; display:inline-flex !important; align-items:center; justify-content:center; gap:.5rem; width:auto !important; min-height:2.75rem !important; margin:0 !important; padding:0 1.125rem !important; border:1px solid var(--st-yellow) !important; border-radius:999px !important; background:var(--st-yellow) !important; color:var(--st-yellow-ink) !important; font-size:.9375rem !important; font-weight:500 !important; line-height:1 !important; text-decoration:none !important; box-shadow:none !important; transition:transform .2s; }
+html body #body #content .form .payment .downloadItems .buttons .btn.icon { width:2.75rem !important; padding:0 !important; border-color:var(--st-line-strong) !important; background:transparent !important; color:var(--st-head) !important; }
+html body #body #content .form .payment .downloadItems .buttons .btn:hover { transform:translateY(-2px); }
+html body #body #content .form .payment .downloadItems .buttons .btn .fa { font-size:1rem; color:inherit !important; }
+</style>
+<script>
+(function () {
+  if (window.__stormForm) return; window.__stormForm = 1;
+  var ORIGINS = ['https://www.procuppastorm.com', 'https://procuppastorm.com', 'https://procurment-storm.webflow.io'];
+  var want = null;
+  function blocks() { return [].slice.call(document.querySelectorAll('.variantPersonItem .item.custom-onName')); }
+  function radios(b) { return b.querySelectorAll('input[type=radio][name$="::key_radio]"]'); }
+  function sel(b) { return [].slice.call(radios(b)).findIndex(function (x) { return x.checked; }); }
+  // poslední vybraná vstupenka (od posledního účastníka), aby přidaný účastník navázal na aktuální výběr, ne na tlačítko z webu
+  function current() { var bs = blocks(); for (var n = bs.length - 1; n >= 0; n--) { var i = sel(bs[n]); if (i >= 0) return i; } return want; }
+  // web podle toho přepíše záhlaví panelu (vstupenka a cena); posílá se jen změna
+  var last = '';
+  function report() {
+    if (window.parent === window) return;
+    var s = blocks().map(sel), key = s.join(',');
+    if (key === last) return; last = key;
+    window.parent.postMessage({ action: 'storm-selection', indexes: s }, '*');
+  }
+  var timer = 0;
+  function later() { clearTimeout(timer); timer = setTimeout(report, 50); }
+  function prepare(b) {
+    // SimpleShop přidaného účastníka klonuje i s tímto tlačítkem, proto obsluha klikání je jedna pro celý dokument
+    if (b.querySelector('.storm-change')) return;
+    var t = b.querySelector('.table.decPrice'); if (!t) return;
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'storm-change'; btn.textContent = 'Změnit vstupenku';
+    t.parentNode.insertBefore(btn, t.nextSibling);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.storm-change'); if (!btn) return;
+    var b = btn.closest('.item.custom-onName'); if (b) b.classList.add('storm-open');
+  });
+  // po ručním výběru se seznam znovu sbalí
+  document.addEventListener('change', function (e) {
+    if (e.target.type !== 'radio' || !/::key_radio\]$/.test(e.target.name)) return;
+    var b = e.target.closest('.item.custom-onName'); if (b && b.classList.contains('storm-picked')) b.classList.remove('storm-open');
+    later();
+  });
+  function pick(b, i, force) {
+    var r = radios(b); if (!r[i]) return;
+    var any = [].some.call(r, function (x) { return x.checked; });
+    if (force || !any) { if (!r[i].checked) r[i].click(); }
+    prepare(b); b.classList.add('storm-picked');
+    if (force) b.classList.remove('storm-open');
+  }
+  function apply(force) {
+    if (want === null) return;
+    // první účastník dostane vstupenku z webu vždy; přidaný účastník (zatím bez výběru) tu, kterou má naposledy vybraný účastník
+    var cur = force ? want : current();
+    blocks().forEach(function (b, n) { pick(b, n === 0 && force ? want : cur, force && n === 0); });
+  }
+  window.addEventListener('message', function (e) {
+    if (ORIGINS.indexOf(e.origin) < 0 || !e.data || e.data.action !== 'storm-ticket') return;
+    var i = parseInt(e.data.index, 10); if (!(i >= 0 && i < 4)) return;
+    // web po otevření panelu přepsal záhlaví vstupenkou z tlačítka: poslat výběr znovu, i když se ve formuláři nic nezměnilo
+    want = i; apply(true); last = ''; later();
+  });
+  function ready() {
+    // přidaný účastník (+ Přidat dalšího účastníka) dostane stejnou vstupenku
+    new MutationObserver(function () { apply(false); later(); }).observe(document.querySelector('form') || document.body, { childList: true, subtree: true });
+    if (window.parent !== window) window.parent.postMessage({ action: 'storm-ready' }, '*');
+  }
+  // stránka po objednání: kreslený kruh a fajfka místo ikony SimpleShopu; pohyb (i jeho vypnutí) řeší CSS, spustí se, až je fajfka vidět
+  function done() {
+    var icon = document.querySelector('.payment.orderAccept .check .icon');
+    if (!icon || icon.querySelector('.storm-done')) return;
+    icon.insertAdjacentHTML('beforeend', '<svg class="storm-done" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle class="storm-done-fill" cx="26" cy="26" r="25"/><circle class="storm-done-ring" cx="26" cy="26" r="24"/><path class="storm-done-tick" d="M15.5 27l7 7 14-14.5"/></svg>');
+    icon.classList.add('storm-anim');
+    var go = function () { icon.classList.add('storm-go'); };
+    if (!('IntersectionObserver' in window)) return go();
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: 0.6 });
+    io.observe(icon);
+  }
+  done();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { done(); ready(); }); else ready();
+})();
+</script>
